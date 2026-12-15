@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "state": "hold",
+  "automatic_launch": false,
+  "authority": "founder",
+  "profiles": {
+    "human": {"type": "human"},
+    "research": {"model": "gpt-6.2-sol", "reasoning_effort": "xhigh", "context_tier": "long_context"},
+    "review": {"model": "gpt-6.3-astra", "reasoning_effort": "medium", "context_tier": "long_context"},
+    "lead": {"model": "gpt-6.3-astra", "reasoning_effort": "high", "context_tier": "long_context"},
+    "science": {"model": "gpt-6.3-astra", "reasoning_effort": "xhigh", "context_tier": "long_context"}
+  },
+  "rosters": {
+    "core": ["founder", "ceo", "supervisor", "A", "B", "C", "auditor"],
+    "expanded": ["founder", "ceo", "chief", "architecture", "compiler", "fpga", "B", "C", "engineering", "replication", "auditor", "methods", "commercial"]
+  },
+  "roles": {
+    "founder": {"title": "Founder and technical lead", "profile": "human", "reports_to": null, "mandate": "Choose the thesis, authorise limits and decide whether to fund, build or stop."},
+    "ceo": {"title": "CEO and coordinator", "profile": "lead", "reports_to": "founder", "mandate": "Issue bounded briefs, preserve dissent and submit a decision record."},
+    "supervisor": {"title": "Research supervisor", "profile": "review", "reports_to": "ceo", "mandate": "Compare frozen claims and propose a falsifying experiment independently of audit."},
+    "A": {"title": "Silicon and compilers", "profile": "research", "reports_to": "supervisor", "mandate": "Assess architecture, compiler portability and FPGA mapping evidence."},
+    "B": {"title": "Inference and DPUs", "profile": "research", "reports_to": "supervisor", "expanded_reports_to": "chief", "mandate": "Assess memory, energy, throughput and end-to-end offload trade-offs."},
+    "C": {"title": "Private computation", "profile": "research", "reports_to": "supervisor", "expanded_reports_to": "chief", "mandate": "Compare constructive cryptographic accelerators, privacy assumptions and correctness guarantees."},
+    "auditor": {"title": "Independent scientific auditor", "profile": "review", "reports_to": "ceo", "mandate": "Verify provenance, licensing, baselines and reproducibility. Report unresolved objections directly."},
+    "chief": {"title": "Chief scientist", "profile": "science", "reports_to": "ceo", "mandate": "Replace the core supervisor in the expanded roster. Integrate findings and select discriminating tests."},
+    "architecture": {"title": "Architecture researcher", "profile": "research", "reports_to": "chief", "mandate": "Derive resource bounds and identify the system bottleneck."},
+    "compiler": {"title": "Compiler researcher", "profile": "research", "reports_to": "chief", "mandate": "Evaluate transformations, portability and existing compiler alternatives."},
+    "fpga": {"title": "FPGA researcher", "profile": "research", "reports_to": "chief", "mandate": "Assess mapping, timing, resource use and the gap between simulation and boards."},
+    "engineering": {"title": "Experimental engineering lead", "profile": "lead", "reports_to": "ceo", "mandate": "Freeze evaluation contracts, baselines, resource budgets and held-out workloads."},
+    "replication": {"title": "Reproduction engineer", "profile": "research", "reports_to": "engineering", "mandate": "Reproduce a claim independently and preserve inputs, raw observations and failures."},
+    "methods": {"title": "Methods and statistics auditor", "profile": "lead", "reports_to": "ceo", "mandate": "Check variance, selection effects, uncertainty and transfer without editing the experiment."},
+    "commercial": {"title": "Commercial intelligence lead", "profile": "lead", "reports_to": "ceo", "mandate": "Test buyer, switching cost, substitute and defensibility hypotheses against evidence."}
+  }
+}
