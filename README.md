@@ -7,9 +7,22 @@ A portable operating model for a human-led systems research lab. Use it to decid
 ## Take it to another platform
 
 1. Give a coordinator [the setup prompt](SETUP.md), [team.json](team.json) and [the operating protocol](PROTOCOL.md). On a chat-only platform, attach the files and paste the prompt. Without file support, paste their contents as text.
-2. Choose the **core** roster or add named specialists. Map model preferences to available models. Separate chats are useful for independent judgment; a single chat role-playing reviewers is not independent review.
+2. Select a tier below. Map model preferences to available models. Separate chats are useful for independent judgment; a single chat role-playing reviewers is not independent review.
 3. Keep operational records in a **private** workspace, not this public template. Copy [the round packet](templates/round.md) and [one record per claim](templates/claim.md). Give each reviewer a fresh [review form](templates/review.md).
-4. Review the proposed roster and cost limits. Only the human founder can authorise a bounded round. A team definition is not a launch order.
+4. Review the proposed roster and limits. Only the human founder can activate one bounded wave of a round. Each wave ends on hold.
+
+## Select a lab
+
+Use the [selection and activation prompts](SETUP.md). Selection changes the plan only. AI seat counts include the CEO but exclude humans.
+
+| Tier ID | Use when | AI seats | Independent runs per verified claim |
+|---|---|---:|---:|
+| `small` | Small company testing one question with the `core` roster | 6 | 1 |
+| `medium` | University or big tech team needing `expanded` engineering, methods and commercial review | 12 | 1 |
+| `large` | Frontier lab comparing competing approaches across 2 to 8 units | 20 to 44 | 2 |
+| `mega` | Humanity-critical mission needing at least 4 units and independent human clearance | 31 or more | 3 |
+
+Large adds four seats per unit to Medium. MEGA adds three direct-to-founder reviewers to the same base before adding units. MEGA has no preset design ceiling. Every wave needs finite limits. No tier guarantees a breakthrough. Run counts are minimum evidence requirements, not permission to run experiments.
 
 ## Core team
 
@@ -35,7 +48,7 @@ The five specialist appointments sit alongside the human founder and coordinator
 | C | Compares constructive privacy-preserving computation and correctness guarantees. |
 | Auditor | Traces claims to primary evidence, checks reuse terms and flags unsupported conclusions. |
 
-Reference configuration: GPT-6.2 Sol at xHigh for researchers, GPT-6.3 Astra at Medium for supervision and audit, long context for both. These are preferences, not dependencies. The manifest also defines an optional **12-seat AI roster**, including the coordinator, for work that genuinely needs separate scientific, experimental, assurance and commercial functions. The founder is not counted as an AI seat.
+Reference configuration: GPT-6.2 Sol at xHigh for researchers, GPT-6.3 Astra at Medium for core supervision and audit, long context for both. These are preferences, not dependencies.
 
 ## What makes a result useful?
 

@@ -3,6 +3,46 @@
   "state": "hold",
   "automatic_launch": false,
   "authority": "founder",
+  "selected_tier": null,
+  "activation": {
+    "requires": "direct_founder_approval_per_wave",
+    "finite_limits": ["ai_seats", "concurrency", "compute", "spend", "wall_time", "deadline", "attempts"],
+    "stop_state": "hold",
+    "escalate_to": "founder",
+    "review_gates": ["independent_scientific_review", "independent_audit", "founder_decision"]
+  },
+  "tiers": {
+    "small": {
+      "label": "Small lab (small company)",
+      "roster": "core", "base_ai_seats": 6, "science_reviewer": "supervisor",
+      "additional_roles": [], "min_units": 0, "max_units": 0,
+      "min_independent_runs_per_verified_claim": 1, "additional_reviewers": []
+    },
+    "medium": {
+      "label": "Medium lab (university or big tech research team)",
+      "roster": "expanded", "base_ai_seats": 12, "science_reviewer": "chief",
+      "additional_roles": [], "min_units": 0, "max_units": 0,
+      "min_independent_runs_per_verified_claim": 1, "additional_reviewers": ["methods"]
+    },
+    "large": {
+      "label": "Large lab (frontier AI organisation)",
+      "roster": "expanded", "base_ai_seats": 12, "science_reviewer": "chief",
+      "additional_roles": [], "min_units": 2, "max_units": 8,
+      "min_independent_runs_per_verified_claim": 2, "additional_reviewers": ["methods", "unit_verifier"]
+    },
+    "mega": {
+      "label": "MEGA LAB (humanity-critical mission)",
+      "roster": "expanded", "base_ai_seats": 15, "science_reviewer": "chief",
+      "additional_roles": ["safety", "ethics", "assurance"], "min_units": 4, "max_units": null,
+      "min_independent_runs_per_verified_claim": 3, "additional_reviewers": ["methods", "unit_verifier", "safety", "ethics", "assurance"],
+      "requires_independent_human_clearance": true
+    }
+  },
+  "unit": {
+    "ai_seats": 4,
+    "roles": ["unit_lead", "unit_researcher", "unit_replicator", "unit_verifier"],
+    "instance_id": "{role}:{unit_number}"
+  },
   "profiles": {
     "human": {"type": "human"},
     "research": {"model": "gpt-6.2-sol", "reasoning_effort": "xhigh", "context_tier": "long_context"},
@@ -29,6 +69,13 @@
     "engineering": {"title": "Experimental engineering lead", "profile": "lead", "reports_to": "ceo", "mandate": "Freeze evaluation contracts, baselines, resource budgets and held-out workloads."},
     "replication": {"title": "Reproduction engineer", "profile": "research", "reports_to": "engineering", "mandate": "Reproduce a claim independently and preserve inputs, raw observations and failures."},
     "methods": {"title": "Methods and statistics auditor", "profile": "lead", "reports_to": "ceo", "mandate": "Check variance, selection effects, uncertainty and transfer without editing the experiment."},
-    "commercial": {"title": "Commercial intelligence lead", "profile": "lead", "reports_to": "ceo", "mandate": "Test buyer, switching cost, substitute and defensibility hypotheses against evidence."}
+    "commercial": {"title": "Commercial intelligence lead", "profile": "lead", "reports_to": "ceo", "mandate": "Test buyer, switching cost, substitute and defensibility hypotheses against evidence."},
+    "unit_lead": {"title": "Research unit lead", "profile": "lead", "reports_to": "chief", "mandate": "Own one competing approach and its kill criteria."},
+    "unit_researcher": {"title": "Unit researcher", "profile": "research", "reports_to": "unit_lead", "mandate": "Test the assigned approach and freeze claims."},
+    "unit_replicator": {"title": "Independent replication owner", "profile": "research", "reports_to": "engineering", "mandate": "Run another unit's frozen comparison without author guidance."},
+    "unit_verifier": {"title": "Independent result verifier", "profile": "review", "reports_to": "auditor", "mandate": "Check another unit's raw evidence and independently recompute its metrics."},
+    "safety": {"title": "Safety reviewer", "profile": "review", "reports_to": "founder", "mandate": "Assess hazards, containment and safe stopping conditions."},
+    "ethics": {"title": "Public interest reviewer", "profile": "review", "reports_to": "founder", "mandate": "Assess affected groups, consent, rights and distribution of harms."},
+    "assurance": {"title": "Mission assurance reviewer", "profile": "science", "reports_to": "founder", "mandate": "Challenge common failure modes, residual risk and readiness to proceed."}
   }
 }
